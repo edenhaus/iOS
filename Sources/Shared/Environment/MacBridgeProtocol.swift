@@ -36,6 +36,10 @@ import Foundation
     func setLoginItem(forBundleIdentifier: String, enabled: Bool) -> Bool
     func isLoginItemEnabled(forBundleIdentifier identifier: String) -> Bool
 
+    /// Hides the app as it starts and keeps it hidden through launch, so no window comes to the front, until
+    /// the user reveals it (for example by clicking the Dock icon). Call it during launch.
+    func keepAppHiddenOnLaunch()
+
     /// Relaunches the app after macOS replaces its bundle (TestFlight or App Store background update),
     /// restoring whether a window was visible. Returns `false` when the watcher could not be started.
     func startUpdateRelauncher() -> Bool

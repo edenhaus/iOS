@@ -82,7 +82,7 @@ final class MacBridgeUpdateRelauncher {
         guard !Bundle.main.isRunningInExtension else {
             return false
         }
-        keepInBackgroundIfRelaunched()
+        holdInBackgroundIfNeeded()
         guard !Self.isDebuggerAttached, let version = Bundle.main.infoDictionary?["CFBundleVersion"] as? String,
               let directory = try? FileManager.default.url(
                   for: .applicationSupportDirectory,
@@ -196,7 +196,14 @@ final class MacBridgeUpdateRelauncher {
         return pid
     }
 
-    private func keepInBackgroundIfRelaunched() {
+    /// Keeps the app hidden as it starts, like a background relaunch after an update, until the user reveals it.
+    /// Used for "Start the app hidden".
+    func keepInBackground() {
+        isKeepingAppInBackground = true
+        holdInBackgroundIfNeeded()
+    }
+
+    private func holdInBackgroundIfNeeded() {
         guard isKeepingAppInBackground, !isObservingBackgroundHold else { return }
         isObservingBackgroundHold = true
         let names: [Notification.Name] = [

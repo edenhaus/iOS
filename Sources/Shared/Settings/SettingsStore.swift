@@ -447,18 +447,14 @@ public class SettingsStore {
         }
     }
 
-    /// Whether the Mac app opens Home Assistant in the browser when it starts, under `macNativeFeaturesOnly`.
-    /// Off, starting the app (for example at login) opens nothing; the Dock icon and the menu bar still do.
-    public var macOpenInBrowserOnLaunch: Bool {
+    /// Whether the Mac app stays hidden when it starts, for example at login: no window is shown and, under
+    /// `macNativeFeaturesOnly`, the browser is not opened. The Dock icon and the menu bar still bring it up.
+    public var macStartHidden: Bool {
         get {
-            if let value = prefs.object(forKey: "macOpenInBrowserOnLaunch") as? NSNumber {
-                return value.boolValue
-            } else {
-                return true // Default to ON, as the browser always opened at launch before this setting
-            }
+            prefs.bool(forKey: "macStartHidden")
         }
         set {
-            prefs.set(newValue, forKey: "macOpenInBrowserOnLaunch")
+            prefs.set(newValue, forKey: "macStartHidden")
         }
     }
 

@@ -19,4 +19,18 @@ final class AppSettingsSnapshotTests: XCTestCase {
         snapshot.apply()
         XCTAssertTrue(Current.settingsStore.notifyOnLocalPushStateChanges)
     }
+
+    func testMacStartHiddenIsCapturedAndApplied() {
+        let original = Current.settingsStore.macStartHidden
+        defer { Current.settingsStore.macStartHidden = original }
+
+        Current.settingsStore.macStartHidden = true
+        XCTAssertEqual(AppSettingsSnapshot.capture().macStartHidden, true)
+
+        Current.settingsStore.macStartHidden = false
+        var snapshot = AppSettingsSnapshot()
+        snapshot.macStartHidden = true
+        snapshot.apply()
+        XCTAssertTrue(Current.settingsStore.macStartHidden)
+    }
 }

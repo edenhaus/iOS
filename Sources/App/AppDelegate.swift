@@ -161,6 +161,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         LocationBasedServerSwitcher.shared.start()
 
         #if targetEnvironment(macCatalyst)
+        // "Start the app hidden": hide before the status item and the relauncher set up, so the launch
+        // never brings a window to the front.
+        if MacStartHiddenLaunch.hidesApp() {
+            Current.macBridge.keepAppHiddenOnLaunch()
+        }
         statusItemManager.configure()
         // Dock icon: when "Open Home Assistant UI in browser" is on there is no in-app web view, so a
         // reopen with no windows (Dock icon click) should open the browser instead of creating a window.

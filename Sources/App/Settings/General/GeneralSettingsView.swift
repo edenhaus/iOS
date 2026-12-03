@@ -23,6 +23,7 @@ struct GeneralSettingsView: View {
             #if targetEnvironment(macCatalyst)
             Section {
                 launchOnLogin
+                startHidden
                 showAppInPicker
                 menuBarText
             }
@@ -31,7 +32,6 @@ struct GeneralSettingsView: View {
             }
             Section {
                 macNativeFeaturesOnly
-                macOpenInBrowserOnLaunch
             } footer: {
                 Text(L10n.SettingsDetails.MacOpenInBrowser.footer)
             }
@@ -212,6 +212,17 @@ struct GeneralSettingsView: View {
         }
     }
 
+    private var startHidden: some View {
+        Toggle(isOn: .init(get: {
+            Current.settingsStore.macStartHidden
+        }, set: { newValue in
+            Current.settingsStore.macStartHidden = newValue
+            redrawView()
+        })) {
+            Text(L10n.SettingsDetails.General.StartHidden.title)
+        }
+    }
+
     // Mac picker to decide if app is shown in dock or bar
     private var showAppInPicker: some View {
         Picker(
@@ -261,20 +272,6 @@ struct GeneralSettingsView: View {
                 Text(L10n.SettingsDetails.MacOpenInBrowser.title)
                 Spacer()
                 LabsLabel()
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var macOpenInBrowserOnLaunch: some View {
-        if Current.settingsStore.macNativeFeaturesOnly {
-            Toggle(isOn: .init(get: {
-                Current.settingsStore.macOpenInBrowserOnLaunch
-            }, set: { newValue in
-                Current.settingsStore.macOpenInBrowserOnLaunch = newValue
-                redrawView()
-            })) {
-                Text(L10n.SettingsDetails.MacOpenInBrowser.openOnLaunch)
             }
         }
     }

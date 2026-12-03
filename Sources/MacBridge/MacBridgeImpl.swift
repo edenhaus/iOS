@@ -103,6 +103,10 @@ import SystemConfiguration
         MacBridgeAppDelegateHandler.reopenHandler = handler
     }
 
+    func keepAppHiddenOnLaunch() {
+        MacBridgeUpdateRelauncher.shared.keepInBackground()
+    }
+
     func startUpdateRelauncher() -> Bool {
         MacBridgeUpdateRelauncher.shared.start()
     }

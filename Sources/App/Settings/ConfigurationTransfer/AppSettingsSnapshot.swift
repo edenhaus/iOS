@@ -43,6 +43,7 @@ struct AppSettingsSnapshot: Codable, Equatable {
     var forceCloseWarningEnabled: Bool?
     var notificationTapActionsEnabled: Bool?
     var macNativeFeaturesOnly: Bool?
+    var macStartHidden: Bool?
     var receiveDebugNotifications: Bool?
     var notifyOnLocalPushStateChanges: Bool?
     /// Seconds between periodic sensor updates. A negative value means "disabled", matching how
@@ -88,6 +89,7 @@ struct AppSettingsSnapshot: Codable, Equatable {
             forceCloseWarningEnabled: store.forceCloseWarningEnabled,
             notificationTapActionsEnabled: store.notificationTapActionsEnabled,
             macNativeFeaturesOnly: store.macNativeFeaturesOnly,
+            macStartHidden: store.macStartHidden,
             receiveDebugNotifications: store.receiveDebugNotifications,
             notifyOnLocalPushStateChanges: store.notifyOnLocalPushStateChanges,
             periodicUpdateIntervalSeconds: store.periodicUpdateInterval ?? -1,
@@ -158,6 +160,7 @@ struct AppSettingsSnapshot: Codable, Equatable {
         if let forceCloseWarningEnabled { store.forceCloseWarningEnabled = forceCloseWarningEnabled }
         if let notificationTapActionsEnabled { store.notificationTapActionsEnabled = notificationTapActionsEnabled }
         if let macNativeFeaturesOnly { store.macNativeFeaturesOnly = macNativeFeaturesOnly }
+        if let macStartHidden { store.macStartHidden = macStartHidden }
         if let receiveDebugNotifications { store.receiveDebugNotifications = receiveDebugNotifications }
         if let notifyOnLocalPushStateChanges { store.notifyOnLocalPushStateChanges = notifyOnLocalPushStateChanges }
         if let gestures { store.gestures = gestures }

@@ -5,48 +5,49 @@ import XCTest
 final class MacBrowserSceneLauncherTests: XCTestCase {
     private let originalIsCatalyst = Current.isCatalyst
     private let originalMacNativeFeaturesOnly = Current.settingsStore.macNativeFeaturesOnly
-    private let originalOpenOnLaunch = prefs.object(forKey: "macOpenInBrowserOnLaunch")
+    private let originalStartHidden = Current.settingsStore.macStartHidden
 
     override func setUpWithError() throws {
         try super.setUpWithError()
         MacBrowserSceneLauncher.resetInitialSceneConnectionForTesting()
-        prefs.removeObject(forKey: "macOpenInBrowserOnLaunch")
+        Current.settingsStore.macStartHidden = false
     }
 
     override func tearDownWithError() throws {
         Current.isCatalyst = originalIsCatalyst
         Current.settingsStore.macNativeFeaturesOnly = originalMacNativeFeaturesOnly
-        prefs.set(originalOpenOnLaunch, forKey: "macOpenInBrowserOnLaunch")
+        Current.settingsStore.macStartHidden = originalStartHidden
         MacBrowserSceneLauncher.resetInitialSceneConnectionForTesting()
         try super.tearDownWithError()
     }
 
-    func testOpenOnLaunchIsOnUntilTurnedOff() {
-        XCTAssertTrue(Current.settingsStore.macOpenInBrowserOnLaunch)
-        Current.settingsStore.macOpenInBrowserOnLaunch = false
-        XCTAssertFalse(Current.settingsStore.macOpenInBrowserOnLaunch)
-        Current.settingsStore.macOpenInBrowserOnLaunch = true
-        XCTAssertTrue(Current.settingsStore.macOpenInBrowserOnLaunch)
+    func testStartHiddenIsOffUntilTurnedOn() {
+        prefs.removeObject(forKey: "macStartHidden")
+        XCTAssertFalse(Current.settingsStore.macStartHidden)
+        Current.settingsStore.macStartHidden = true
+        XCTAssertTrue(Current.settingsStore.macStartHidden)
+        Current.settingsStore.macStartHidden = false
+        XCTAssertFalse(Current.settingsStore.macStartHidden)
     }
 
-    func testActionsOnInitialConnectionWithOpenOnLaunchOffOnlyDestroyWindow() {
+    func testActionsOnInitialConnectionWhenStartingHiddenOnlyDestroyWindow() {
         Current.isCatalyst = true
         Current.settingsStore.macNativeFeaturesOnly = true
         let actions = MacBrowserSceneLauncher.actions(
             isInitialConnection: true,
             isUpdateRelaunch: false,
-            opensOnLaunch: false
+            startsHidden: true
         )
         XCTAssertFalse(actions.opensBrowser)
         XCTAssertTrue(actions.destroysEmptyWindow)
     }
 
-    func testActionsReadOpenOnLaunchFromSettings() {
+    func testActionsReadStartHiddenFromSettings() {
         Current.isCatalyst = true
         Current.settingsStore.macNativeFeaturesOnly = true
-        Current.settingsStore.macOpenInBrowserOnLaunch = false
+        Current.settingsStore.macStartHidden = true
         XCTAssertFalse(MacBrowserSceneLauncher.actions(isInitialConnection: true, isUpdateRelaunch: false).opensBrowser)
-        Current.settingsStore.macOpenInBrowserOnLaunch = true
+        Current.settingsStore.macStartHidden = false
         XCTAssertTrue(MacBrowserSceneLauncher.actions(isInitialConnection: true, isUpdateRelaunch: false).opensBrowser)
     }
 
