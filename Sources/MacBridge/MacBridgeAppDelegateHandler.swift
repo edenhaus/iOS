@@ -88,6 +88,10 @@ private extension NSObject {
     }
 
     @objc func ha_applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        // A reopen comes only from the user opening the running app again (Dock icon, Finder, Spotlight), never
+        // from the launch itself, so it always shows the app, even one that started hidden.
+        MacBridgeUpdateRelauncher.shared.endBackgroundHoldForUserReopen()
+
         // Reopen with no visible windows (e.g. Dock icon click) — let the app decide what to do. This is
         // used to open Home Assistant in the browser when that preference is on; if the handler reports it
         // took over, suppress AppKit's default window creation by returning false.

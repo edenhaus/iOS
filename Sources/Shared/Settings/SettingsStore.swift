@@ -447,8 +447,9 @@ public class SettingsStore {
         }
     }
 
-    /// Whether the Mac app stays hidden when it starts, for example at login: no window is shown and, under
-    /// `macNativeFeaturesOnly`, the browser is not opened. The Dock icon and the menu bar still bring it up.
+    /// Whether the Mac app stays hidden when it starts, at login or by hand: no window is shown and, under
+    /// `macNativeFeaturesOnly`, the browser is not opened. Opening the app again once it runs (Dock icon,
+    /// Finder, Spotlight, menu bar) always brings it up.
     public var macStartHidden: Bool {
         get {
             prefs.bool(forKey: "macStartHidden")

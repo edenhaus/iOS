@@ -203,6 +203,15 @@ final class MacBridgeUpdateRelauncher {
         holdInBackgroundIfNeeded()
     }
 
+    /// Ends the background hold when the user opens the already-running app (Dock icon, Finder, Spotlight),
+    /// even during the first seconds of launch, so opening it by hand always brings it up.
+    func endBackgroundHoldForUserReopen() {
+        guard isKeepingAppInBackground else { return }
+        isKeepingAppInBackground = false
+        logger.info("background hold ended by reopening the app")
+        NSApplication.shared.unhide(nil)
+    }
+
     private func holdInBackgroundIfNeeded() {
         guard isKeepingAppInBackground, !isObservingBackgroundHold else { return }
         isObservingBackgroundHold = true
